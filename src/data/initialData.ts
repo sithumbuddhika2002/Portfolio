@@ -14,9 +14,9 @@ export const initialData: PortfolioData = {
         aboutMe: 'I am a dedicated software engineer with a deep passion for building robust, user-centric web applications. Over the years, I have worked across the full stack, mastering modern frontend frameworks like React and TypeScript, as well as scalable backend architectures. My focus is on creating clean, performant, and accessible interfaces that provide exceptional user experiences while solving complex technical problems.',
         image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop',
         resumeUrl: '#',
-        location: 'San Francisco, CA',
-        email: 'hello@yourname.com',
-        phone: '+1 (555) 123-4567',
+        location: 'Sri Lanka',
+        email: '',
+        phone: '',
     },
     skills: [
         { id: '1', name: 'React', category: 'frontend', proficiency: 95 },
@@ -235,7 +235,7 @@ export const initialData: PortfolioData = {
             description: 'Led development of customer-facing web applications serving 100k+ users. Architected scalable solutions and mentored junior developers.',
             startDate: '2022-01',
             endDate: 'Present',
-            location: 'San Francisco, CA',
+            location: 'Sri Lanka',
             type: 'work',
             skills: ['React', 'TypeScript', 'Node.js', 'AWS', 'GraphQL', 'Docker'],
             achievements: [
@@ -284,9 +284,9 @@ export const initialData: PortfolioData = {
         },
     ],
     contact: {
-        email: 'hello@yourname.com',
-        phone: '+1 (555) 123-4567',
-        location: 'San Francisco, CA',
+        email: '',
+        phone: '',
+        location: 'Sri Lanka',
         social: {
             github: 'https://github.com/yourusername',
             linkedin: 'https://linkedin.com/in/yourusername',
@@ -326,7 +326,7 @@ export const initialData: PortfolioData = {
         },
     ],
     settings: {
-        siteTitle: 'Your Name - Portfolio',
+        siteTitle: 'Sithum Buddhika | Associate Software Engineer',
         tagline: 'Building the future, one line of code at a time',
         metaDescription: 'Full Stack Developer & Designer specializing in modern web applications',
         adminCredentials: {

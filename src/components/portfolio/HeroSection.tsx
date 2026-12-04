@@ -60,11 +60,11 @@ export const HeroSection = ({ signatureRef, signatureHandoff = false }: {
         const context = gsap.context(() => {
             media.add('(prefers-reduced-motion: no-preference)', () => {
                 const entrance = gsap.timeline({ defaults: { ease: 'power3.out' } });
-                entrance.from('.hero-word-reveal', { yPercent: 24, opacity: 0, clipPath: 'inset(100% 0 0 0)', duration: 1.15 })
-                    .from('.hero-subject-reveal', { y: 50, scale: 1.03, opacity: 0, duration: 1.2 }, 0.18)
-                    .from('.hero-content-reveal', { y: 20, opacity: 0, duration: 0.75, stagger: 0.1 }, 0.68);
+                entrance.from('.hero-word-reveal', { yPercent: 10, duration: 0.75 })
+                    .from('.hero-subject-reveal', { y: 24, scale: 1.02, duration: 0.8 }, 0.1)
+                    .from('.hero-content-reveal', { y: 12, duration: 0.55, stagger: 0.08 }, 0.25);
                 if (!signatureManagedOnMount.current) {
-                    entrance.from('.hero-signature', { y: 16, opacity: 0, clipPath: 'inset(0 100% 0 0)', duration: 0.9 }, 0.6);
+                    entrance.from('.hero-signature', { y: 10, duration: 0.6 }, 0.2);
                 }
             });
             // Native touch scrolling stays lightweight; desktop retains subtle depth.

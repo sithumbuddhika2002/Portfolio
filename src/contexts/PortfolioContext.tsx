@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import type { PortfolioData } from '../types/portfolio';
+import { initialData } from '../data/initialData';
 import { firebaseStorage } from '../services/firebaseStorage';
 
 interface PortfolioContextType {
@@ -14,15 +15,14 @@ interface PortfolioContextType {
 const PortfolioContext = createContext<PortfolioContextType | undefined>(undefined);
 
 export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [data, setData] = useState<PortfolioData>({} as PortfolioData);
-    const [loading, setLoading] = useState(true);
+    const [data, setData] = useState<PortfolioData>(initialData);
+    const [loading, setLoading] = useState(false);
 
     // Initialize data and set up real-time listener
     useEffect(() => {
         const initializeData = async () => {
-            setLoading(true);
-            const initialData = await firebaseStorage.getData();
-            setData(initialData);
+            const initialFirebaseData = await firebaseStorage.getData();
+            setData(initialFirebaseData);
             setLoading(false);
         };
 

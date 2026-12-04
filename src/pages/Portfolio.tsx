@@ -24,14 +24,14 @@ export const Portfolio: React.FC = () => {
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) getHeroVideo();
     }, []);
     const signatureDestination = useRef<HTMLImageElement>(null);
-    const showHomepage = !loading && (sequenceComplete || loaderDismissed);
+    const loaderExiting = !loading && (sequenceComplete || loaderDismissed);
     const ownerName = data.profile?.name || 'Sithum Buddhika';
 
     return (
         <>
-        {!loaderDismissed && <PortfolioLoader exiting={showHomepage} destinationRef={signatureDestination}
+        {!loaderDismissed && <PortfolioLoader exiting={loaderExiting} destinationRef={signatureDestination}
             onSequenceComplete={setSequenceComplete} onDismiss={dismissLoader} />}
-        {showHomepage && <div className="portfolio-public min-h-screen" inert={!loaderDismissed}>
+        <div className="portfolio-public min-h-screen">
             <Navbar />
             <main>
                 <HeroSection signatureRef={signatureDestination} signatureHandoff={!loaderDismissed} />
@@ -59,7 +59,7 @@ export const Portfolio: React.FC = () => {
                     </a>
                 </div>
             </footer>
-        </div>}
+        </div>
         </>
     );
 };

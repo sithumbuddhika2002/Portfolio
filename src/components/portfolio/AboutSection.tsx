@@ -122,7 +122,7 @@ export const AboutSection: React.FC = () => {
     const fadeProps = prefersReducedMotion
         ? {}
         : {
-              initial: { opacity: 0, y: 14 },
+              initial: { opacity: 1, y: 14 },
               whileInView: { opacity: 1, y: 0 },
               viewport: { once: true, margin: '-40px' },
               transition: { duration: 0.38, ease: [0.16, 1, 0.3, 1] as const },
