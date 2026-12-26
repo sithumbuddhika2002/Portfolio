@@ -42,8 +42,8 @@ export const Portfolio: React.FC = () => {
                 <ContactSection />
             </main>
 
-            <footer className="bg-[var(--pf-bg)] border-t border-[var(--pf-border)] text-[var(--pf-muted)] py-8 px-5 sm:px-8 lg:px-18">
-                <div className="max-w-[78rem] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+            <footer className="pf-footer bg-[var(--pf-bg)] border-t border-[var(--pf-border)] text-[var(--pf-muted)]">
+                <div className="pf-container flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
                     <p>
                         © {new Date().getFullYear()} {ownerName}. All rights reserved.
                     </p>

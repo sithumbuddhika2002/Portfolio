@@ -16,6 +16,8 @@
   --pf-btn-secondary-border: #9A968C;
   --pf-btn-secondary-hover: #EAE7E0;
   --pf-focus: #121418;
+  --pf-max-width: 86rem;
+  --pf-gutter: clamp(1.25rem, 4vw, 4.5rem);
   background-color: var(--pf-bg);
   color: var(--pf-ink);
 }
@@ -41,7 +43,7 @@
 }
 
 .portfolio-public .pf-section {
-  padding: clamp(4.5rem, 8vw, 7rem) clamp(1.25rem, 4vw, 4.5rem);
+  padding: clamp(4.5rem, 8vw, 7rem) var(--pf-gutter);
   background-color: var(--pf-bg);
   color: var(--pf-ink);
   border-top: 1px solid var(--pf-border);
@@ -52,8 +54,17 @@
 }
 
 .portfolio-public .pf-container {
-  max-width: 78rem;
+  width: 100%;
+  max-width: var(--pf-max-width);
   margin-inline: auto;
+}
+
+.portfolio-public .pf-nav-shell {
+  padding-inline: var(--pf-gutter);
+}
+
+.portfolio-public .pf-footer {
+  padding: 2rem var(--pf-gutter);
 }
 
 .portfolio-public .pf-eyebrow {

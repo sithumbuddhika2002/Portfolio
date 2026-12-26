@@ -79,8 +79,8 @@ export const Navbar: React.FC = () => {
 
     // Over the always-dark Hero, keep Hero-compatible dark-surface ink regardless of theme
     const navSurfaceClass = scrolled
-        ? 'bg-[var(--pf-bg)] border-b border-[var(--pf-border)] py-3'
-        : 'bg-transparent border-b border-transparent py-4 sm:py-5';
+        ? 'bg-[var(--pf-bg)] border-b border-[var(--pf-border)] py-4'
+        : 'bg-transparent border-b border-transparent py-5 sm:py-6';
 
     const brandClass = scrolled
         ? 'text-[var(--pf-ink)]'
@@ -95,93 +95,95 @@ export const Navbar: React.FC = () => {
             aria-label="Primary navigation"
             className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${navSurfaceClass}`}
         >
-            <div className="max-w-[78rem] mx-auto px-5 sm:px-8 lg:px-12">
-                <div className="flex items-center justify-between gap-4">
-                    {/* Personal Mark */}
-                    <div className="flex flex-1 items-center justify-start min-w-0">
-                        <a
-                            href="#home"
-                            onClick={(e) => {
-                                e.preventDefault();
-                                scrollToSection('#home');
-                            }}
-                            className={`inline-flex items-baseline gap-2 font-display text-sm sm:text-[15px] font-semibold tracking-[0.12em] uppercase truncate transition-colors duration-150 ${brandClass}`}
-                        >
-                            <span>Sithum</span>
-                            <span className={scrolled ? 'text-[var(--pf-muted)] font-normal' : 'text-[#A7A9AF] font-normal'}>
-                                Buddhika
-                            </span>
-                        </a>
-                    </div>
+            <div className="pf-nav-shell">
+                <div className="pf-container">
+                    <div className="flex items-center justify-between gap-4">
+                        {/* Personal Mark */}
+                        <div className="flex flex-1 items-center justify-start min-w-0">
+                            <a
+                                href="#home"
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    scrollToSection('#home');
+                                }}
+                                className={`inline-flex items-baseline gap-2 font-display text-base sm:text-lg font-semibold tracking-[0.14em] uppercase truncate transition-colors duration-150 ${brandClass}`}
+                            >
+                                <span>Sithum</span>
+                                <span className={scrolled ? 'text-[var(--pf-muted)] font-normal' : 'text-[#A7A9AF] font-normal'}>
+                                    Buddhika
+                                </span>
+                            </a>
+                        </div>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center justify-center gap-6 lg:gap-8">
-                        {navLinks.map((link) => {
-                            const isActive = activeSection === link.id;
-                            const linkColorClass = scrolled
-                                ? isActive
-                                    ? 'text-[var(--pf-ink)]'
-                                    : 'text-[var(--pf-muted)] hover:text-[var(--pf-ink)]'
-                                : isActive
-                                    ? 'text-[#E5E5E1]'
-                                    : 'text-[#A7A9AF] hover:text-[#E5E5E1]';
+                        {/* Desktop Navigation */}
+                        <div className="hidden md:flex items-center justify-center gap-7 lg:gap-10">
+                            {navLinks.map((link) => {
+                                const isActive = activeSection === link.id;
+                                const linkColorClass = scrolled
+                                    ? isActive
+                                        ? 'text-[var(--pf-ink)]'
+                                        : 'text-[var(--pf-muted)] hover:text-[var(--pf-ink)]'
+                                    : isActive
+                                        ? 'text-[#E5E5E1]'
+                                        : 'text-[#A7A9AF] hover:text-[#E5E5E1]';
 
-                            return (
-                                <a
-                                    key={link.id}
-                                    href={link.href}
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        scrollToSection(link.href);
-                                    }}
-                                    aria-current={isActive ? 'page' : undefined}
-                                    className={`relative py-1.5 text-[13px] font-medium tracking-[0.04em] whitespace-nowrap transition-colors duration-150 ${linkColorClass}`}
-                                >
-                                    {link.name}
-                                    {isActive && (
-                                        <span
-                                            aria-hidden="true"
-                                            className={`absolute left-0 right-0 bottom-0 h-px ${
-                                                scrolled ? 'bg-[var(--pf-ink)]' : 'bg-[#E5E5E1]'
-                                            }`}
-                                        />
-                                    )}
-                                </a>
-                            );
-                        })}
-                    </div>
+                                return (
+                                    <a
+                                        key={link.id}
+                                        href={link.href}
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            scrollToSection(link.href);
+                                        }}
+                                        aria-current={isActive ? 'page' : undefined}
+                                        className={`relative py-2 text-sm lg:text-[15px] font-medium tracking-[0.04em] whitespace-nowrap transition-colors duration-150 ${linkColorClass}`}
+                                    >
+                                        {link.name}
+                                        {isActive && (
+                                            <span
+                                                aria-hidden="true"
+                                                className={`absolute left-0 right-0 bottom-0 h-[1.5px] ${
+                                                    scrolled ? 'bg-[var(--pf-ink)]' : 'bg-[#E5E5E1]'
+                                                }`}
+                                            />
+                                        )}
+                                    </a>
+                                );
+                            })}
+                        </div>
 
-                    {/* Right Controls */}
-                    <div className="flex flex-1 items-center justify-end gap-2.5">
-                        <button
-                            type="button"
-                            onClick={toggle}
-                            className={`w-10 h-10 rounded-xl inline-flex items-center justify-center transition-colors duration-150 cursor-pointer ${controlBtnClass}`}
-                            aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-                            title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-                        >
-                            {isDark ? (
-                                <SunIcon className="w-[18px] h-[18px]" />
-                            ) : (
-                                <MoonIcon className="w-[18px] h-[18px]" />
-                            )}
-                        </button>
-
-                        <div className="md:hidden flex items-center">
+                        {/* Right Controls */}
+                        <div className="flex flex-1 items-center justify-end gap-2.5">
                             <button
                                 type="button"
-                                onClick={() => setIsOpen((prev) => !prev)}
-                                className={`w-10 h-10 rounded-xl inline-flex items-center justify-center transition-colors duration-150 cursor-pointer ${controlBtnClass}`}
-                                aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                                aria-expanded={isOpen}
-                                aria-controls="mobile-nav-menu"
+                                onClick={toggle}
+                                className={`w-11 h-11 rounded-xl inline-flex items-center justify-center transition-colors duration-150 cursor-pointer ${controlBtnClass}`}
+                                aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
+                                title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
                             >
-                                {isOpen ? (
-                                    <XMarkIcon className="w-5 h-5" />
+                                {isDark ? (
+                                    <SunIcon className="w-5 h-5" />
                                 ) : (
-                                    <Bars3Icon className="w-5 h-5" />
+                                    <MoonIcon className="w-5 h-5" />
                                 )}
                             </button>
+
+                            <div className="md:hidden flex items-center">
+                                <button
+                                    type="button"
+                                    onClick={() => setIsOpen((prev) => !prev)}
+                                    className={`w-11 h-11 rounded-xl inline-flex items-center justify-center transition-colors duration-150 cursor-pointer ${controlBtnClass}`}
+                                    aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                                    aria-expanded={isOpen}
+                                    aria-controls="mobile-nav-menu"
+                                >
+                                    {isOpen ? (
+                                        <XMarkIcon className="w-6 h-6" />
+                                    ) : (
+                                        <Bars3Icon className="w-6 h-6" />
+                                    )}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>

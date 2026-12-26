@@ -10,8 +10,14 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 6.5rem;
     overflow-x: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: clamp(13px, 0.94vw, 18px);
+    }
   }
 
   body {

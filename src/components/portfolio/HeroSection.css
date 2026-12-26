@@ -2,7 +2,10 @@
 
 .cinematic-hero {
     --hero-ink: #e5e5e1;
-    --hero-gutter: clamp(1.25rem, 4vw, 4.5rem);
+    --hero-gutter: max(
+        var(--pf-gutter, clamp(1.25rem, 4vw, 4.5rem)),
+        calc((100% - var(--pf-max-width, 86rem)) / 2)
+    );
     position: relative;
     isolation: isolate;
     overflow: clip;
@@ -21,7 +24,14 @@
 }
 .hero-side-note { position: absolute; top: 18%; left: var(--hero-gutter); z-index: 3; font-size: 0.65rem; line-height: 1.6; letter-spacing: 0.24em; color: #b5b5bc; text-transform: uppercase; }
 .hero-side-note::after { content: ''; display: block; width: 6rem; height: 1px; margin-top: 0.8rem; background: linear-gradient(90deg, #777b9566, #a38aff); }
-.hero-side-note--right { left: auto; right: var(--hero-gutter); }
+.hero-side-note--right {
+    left: auto;
+    right: var(--hero-gutter);
+    text-align: right;
+}
+.hero-side-note--right::after {
+    margin-left: auto;
+}
 .hero-stage { position: absolute; inset: clamp(2.5rem, 5vh, 3.5rem) 0 clamp(4.5rem, 10vh, 6.5rem); }
 .hero-word-scroll { position: absolute; inset: 0; display: grid; align-items: center; z-index: 0; pointer-events: none; }
 .hero-word-pointer { text-align: center; }
@@ -70,7 +80,7 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: clamp(3.75rem, 8vh, 4.5rem) var(--hero-gutter) clamp(1.25rem, 3vh, 1.75rem);
+        padding: clamp(4.5rem, 9vh, 5.25rem) var(--hero-gutter) clamp(1.25rem, 3vh, 1.75rem);
         box-sizing: border-box;
     }
     .hero-side-note { display: none; }
