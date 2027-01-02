@@ -1,6 +1,6 @@
 # Google Search setup
 
-The preferred homepage is https://portfolio-flax-ten-t6cfoa5253.vercel.app/.
+The preferred homepage is https://sithumbuddhika.vercel.app/.
 The HTML includes descriptive metadata, a canonical URL, social previews, and
 Person/WebSite structured data. Vite copies robots.txt and sitemap.xml into dist.
 Vercel sends noindex headers on admin and standalone lamp pages. Keep those URLs
