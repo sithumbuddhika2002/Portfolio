@@ -3,8 +3,8 @@
 .cinematic-hero {
     --hero-ink: #e5e5e1;
     --hero-gutter: max(
-        var(--pf-gutter, clamp(1.25rem, 4vw, 4.5rem)),
-        calc((100% - var(--pf-max-width, 86rem)) / 2)
+        var(--pf-gutter, clamp(1.25rem, 3.5vw, 4rem)),
+        calc((100% - var(--pf-max-width, 98rem)) / 2)
     );
     position: relative;
     isolation: isolate;

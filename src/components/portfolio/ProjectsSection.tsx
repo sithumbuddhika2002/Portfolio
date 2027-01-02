@@ -10,6 +10,13 @@ import {
 import type { Project } from '../../types/portfolio';
 import { normalizeCategory, isProjectInFilter } from '../../utils/projectUtils';
 import { ProjectMedia } from '../common/ProjectMedia';
+import { ProjectTour } from './ProjectTour';
+
+function projectPriority({ title }: Project) {
+    if (/horizon\s+campus/i.test(title)) return 0;
+    if (/access\s+real\s+estate/i.test(title)) return 1;
+    return 2;
+}
 
 const isPlaceholderCopy = (text?: string): boolean => {
     if (!text) return true;
@@ -41,6 +48,14 @@ export const ProjectsSection: React.FC = () => {
     const [filter, setFilter] = useState<string>('all');
     const [isExpanded, setIsExpanded] = useState<boolean>(false);
     const prefersReducedMotion = useReducedMotion();
+    const [grid, setGrid] = useState(false);
+    const [failed, setFailed] = useState(false);
+    const unavailable = React.useCallback(() => setFailed(true), []);
+    const tour = !grid && !failed && !!projects?.length;
+    const changeView = (showGrid: boolean) => {
+        setGrid(showGrid);
+        requestAnimationFrame(() => document.getElementById('projects')?.scrollIntoView({behavior:'instant'}));
+    };
 
     const INITIAL_LIMIT = 12;
 
@@ -63,6 +78,8 @@ export const ProjectsSection: React.FC = () => {
     }, [selectedProject]);
 
     const sortedProjects = [...(projects || [])].sort((a, b) => {
+        const priority = projectPriority(a) - projectPriority(b);
+        if (priority) return priority;
         if (a.featured !== b.featured) {
             return a.featured ? -1 : 1;
         }
@@ -120,8 +137,12 @@ export const ProjectsSection: React.FC = () => {
           };
 
     return (
-        <section id="projects" className="pf-section" aria-labelledby="projects-heading">
+        <section id="projects" className={tour ? 'pf-section tour-mode' : 'pf-section'} aria-labelledby="projects-heading">
+            {tour ? <ProjectTour key={sortedProjects.map(p => p.id).join(',')} projects={sortedProjects}
+                onOpen={setSelectedProject} onGrid={() => changeView(true)} onFailure={unavailable}
+                blocked={!!selectedProject} reduced={!!prefersReducedMotion} /> : (
             <div className="pf-container">
+                {!failed && !!projects?.length && <button className="pf-btn-secondary mb-5" onClick={() => changeView(false)}>3D tour ↗</button>}
                 {/* Header & Filters */}
                 <motion.div
                     {...fadeProps}
@@ -353,6 +374,7 @@ export const ProjectsSection: React.FC = () => {
                     </div>
                 )}
 
+            </div>)}
                 {/* Project Detail Modal */}
                 <AnimatePresence>
                     {selectedProject && (
@@ -361,7 +383,7 @@ export const ProjectsSection: React.FC = () => {
                             animate={{ opacity: 1 }}
                             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0 }}
                             transition={{ duration: 0.16 }}
-                            className="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+                            className="fixed inset-0 bg-black/70 z-[60] flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
                             onClick={() => setSelectedProject(null)}
                         >
                             <motion.div
@@ -477,7 +499,6 @@ export const ProjectsSection: React.FC = () => {
                         </motion.div>
                     )}
                 </AnimatePresence>
-            </div>
         </section>
     );
 };

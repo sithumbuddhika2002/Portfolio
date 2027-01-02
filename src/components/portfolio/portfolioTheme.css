@@ -16,8 +16,8 @@
   --pf-btn-secondary-border: #9A968C;
   --pf-btn-secondary-hover: #EAE7E0;
   --pf-focus: #121418;
-  --pf-max-width: 86rem;
-  --pf-gutter: clamp(1.25rem, 4vw, 4.5rem);
+  --pf-max-width: 98rem;
+  --pf-gutter: clamp(1.25rem, 3.5vw, 4rem);
   background-color: var(--pf-bg);
   color: var(--pf-ink);
 }

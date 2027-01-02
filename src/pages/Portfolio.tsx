@@ -26,6 +26,11 @@ export const Portfolio: React.FC = () => {
     const signatureDestination = useRef<HTMLImageElement>(null);
     const loaderExiting = !loading && (sequenceComplete || loaderDismissed);
     const ownerName = data.profile?.name || 'Sithum Buddhika';
+    useEffect(() => {
+        if (loaderDismissed && !loading && location.hash === '#projects') {
+            document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
+        }
+    }, [loaderDismissed, loading]);
 
     return (
         <>

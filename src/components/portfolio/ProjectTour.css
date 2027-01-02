@@ -1,0 +1,227 @@
+.portfolio-public #projects.tour-mode {
+  padding: 0;
+  border: 0;
+  scroll-margin-top: -6.5rem;
+}
+body:has(.journey-track) {
+  overflow-x: clip;
+}
+.journey {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  color: white;
+  background: #101729 url(/project-valley.png) center/cover;
+}
+.journey canvas,
+.journey:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.journey:after {
+  content: '';
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #070b1ad9, transparent 60%),
+    linear-gradient(#07082190, transparent 23%, transparent 69%, #040618d9);
+}
+.journey-copy,
+.journey-controls {
+  position: absolute;
+  z-index: 1;
+  left: 6%;
+  right: 6%;
+}
+.journey-copy {
+  top: 51%;
+  transform: translateY(-50%);
+  max-width: 42%;
+  text-shadow: 0 2px 18px #090a1d77;
+}
+.journey-copy > span {
+  font: 12px monospace;
+  letter-spacing: 0.17em;
+  color: #ffdda2;
+}
+.journey-copy h2 {
+  font-size: clamp(3rem, 6.3vw, 7rem);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 0.3em 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.journey-copy h2.long {
+  font-size: clamp(2rem, 4vw, 4.75rem);
+}
+.journey-copy p {
+  margin-bottom: 1.5rem;
+  font-size: clamp(0.8rem, 1.25vw, 1.1rem);
+  text-wrap: balance;
+}
+.journey button,
+.journey label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 44px;
+  height: 46px;
+  border-radius: 50px;
+  border: 1px solid #ffffff61;
+  color: white;
+  background: #0c102b80;
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  font-size: 14px;
+}
+.journey button:hover,
+.journey label:focus-within,
+.journey .journey-main {
+  background: white;
+  color: #101529;
+}
+.journey .journey-main {
+  padding: 0 24px;
+  font-weight: 600;
+}
+.journey-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  bottom: max(5%, env(safe-area-inset-bottom));
+}
+.journey-controls svg {
+  width: 18px;
+  height: 18px;
+}
+.journey-controls button:first-child {
+  padding: 0 16px;
+}
+.journey-controls label {
+  position: relative;
+  padding: 0 18px;
+  font: 13px monospace;
+}
+.journey-controls select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  color: black;
+  background: white;
+}
+.journey-grid {
+  margin-left: auto;
+  padding: 0 18px;
+}
+.journey[data-explore='true'] .journey-copy {
+  visibility: hidden;
+}
+.journey[data-explore='true']:after {
+  opacity: 0.25;
+}
+.portfolio-public:has(.journey[data-visible='true']) nav {
+  background: transparent;
+  border-color: transparent;
+}
+.portfolio-public:has(.journey[data-visible='true']) .pf-nav-shell :is(a, a span, button) {
+  color: white;
+  text-shadow: 0 1px 8px #070819;
+  background-color: transparent;
+}
+.portfolio-public:has(.journey[data-visible='true']) .pf-nav-shell a[aria-current] span {
+  background: white;
+}
+@media (max-aspect-ratio: 115/100) {
+  .journey-copy {
+    top: auto;
+    bottom: 17%;
+    max-width: 100%;
+    transform: none;
+  }
+  .journey-copy h2 {
+    font-size: clamp(2rem, 8vw, 4.5rem);
+  }
+  .journey-copy h2.long {
+    font-size: clamp(1.45rem, 6vw, 3.5rem);
+  }
+  .journey-copy p {
+    margin-bottom: 12px;
+  }
+  .journey:after {
+    background: linear-gradient(#07082190, transparent 27%, transparent 39%, #06071be0 77%);
+  }
+}
+@media (max-width: 610px) {
+  .journey-controls button:first-child {
+    padding: 0 9px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .journey-controls {
+    gap: 4px;
+    left: 3%;
+    right: 3%;
+    justify-content: space-between;
+  }
+  .journey-grid span {
+    display: none;
+  }
+  .journey-grid {
+    padding: 0;
+    margin-left: 0;
+  }
+  .journey label {
+    padding: 0 7px;
+    font-size: 11px;
+  }
+  .journey button:not(.journey-main) {
+    min-width: 38px;
+    height: 42px;
+  }
+}
+@media (max-width: 365px) {
+  .journey-controls button:first-child span {
+    display: none;
+  }
+}
+@media (max-height: 530px) {
+  .journey-copy {
+    top: 52%;
+    bottom: auto;
+    transform: translateY(-50%);
+    max-width: 51%;
+  }
+  .journey-copy h2,
+  .journey-copy h2.long {
+    font-size: clamp(18px, 5.8vh, 32px);
+  }
+  .journey-copy p {
+    display: none;
+  }
+  .journey-controls {
+    bottom: 3%;
+  }
+  .journey .journey-main {
+    height: 36px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .journey-copy {
+    animation: journey-in 0.5s ease-out;
+  }
+  @keyframes journey-in {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+  }
+}
